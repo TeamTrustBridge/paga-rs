@@ -63,8 +63,28 @@ fn resolves_the_business_error_codes() {
         Some(BusinessErrorCode::UnknownError)
     );
     assert_eq!(
+        resolve_business_code(Some(&json!({ "responseCode": -3 }))),
+        Some(BusinessErrorCode::InvalidBulkOperationSize)
+    );
+    assert_eq!(
+        resolve_business_code(Some(&json!({ "responseCode": -4 }))),
+        Some(BusinessErrorCode::MissingReferenceNumber)
+    );
+    assert_eq!(
+        resolve_business_code(Some(&json!({ "responseCode": -8 }))),
+        Some(BusinessErrorCode::MissingProcessType)
+    );
+    assert_eq!(
+        resolve_business_code(Some(&json!({ "responseCode": -9 }))),
+        Some(BusinessErrorCode::InvalidProcessType)
+    );
+    assert_eq!(
         resolve_business_code(Some(&json!({ "responseCode": 105 }))),
         Some(BusinessErrorCode::DuplicateReference)
+    );
+    assert_eq!(
+        resolve_business_code(Some(&json!({ "responseCode": 106 }))),
+        Some(BusinessErrorCode::InvalidSourceOfFunds)
     );
     assert_eq!(
         resolve_business_code(Some(&json!({ "responseCode": 135 }))),
